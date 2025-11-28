@@ -1,0 +1,8 @@
+ticket_id,subject,description
+1001,VPN Access Issue,User unable to connect to VPN from home network.
+1002,Email Not Syncing,Outlook stopped syncing new messages since yesterday.
+1003,Printer Jam,Office printer at 3/F keeps showing paper jam error.
+1004,Password Reset Request,User forgot password and needs reset.
+1005,Software Installation,Need installation for Adobe Acrobat Pro on company laptop.
+1006,Account Locked,Account locked after multiple failed login attempts.
+1007,Internet issue,Cannot access internet.

@@ -1,200 +1,142 @@
-🗂️ AI Ticket Auto-Triage System
+# 🗂️ AI Ticket Auto-Triage System
 
-這是一個模擬企業 IT Service Desk 的 工單自動分類系統。
-系統會閱讀工單的「主旨 subject」與「描述 description」，並利用大型語言模型（LLM）自動判斷：
+這是一個模擬企業 IT Service Desk 的 **工單自動分類系統**。  
+系統會閱讀工單的主旨（subject）與描述（description），並利用大型語言模型（LLM）自動判斷：
 
-工單類別（category）
+- 工單類別（category）
+- 優先級（priority）
+- 建議指派團隊（assigned_team）
+- 關鍵字標籤（tags）
 
-優先級（priority）
+本專案示範如何把 AI 技術應用於企業日常 IT 支援流程，減少人工閱讀工單的時間，提高準確度與效率。
 
-建議指派團隊（assigned_team）
+---
 
-關鍵字標籤（tags）
+## 🌟 功能特色
 
-此專案展示如何把 AI 應用在日常 IT 運維工作中，減少人工閱讀與分類工單的時間。
+- ✅ 上傳 CSV 工單資料（subject + description）
+- ✅ 使用 LLM 自動產生分類結果：
+  - `category`：Network / Email / Hardware / Software / Access / Others
+  - `priority`：High / Medium / Low
+  - `assigned_team`：Network Team / Service Desk / System Admin / Desktop Support 等
+  - `tags`：2–4 個關鍵字
+- ✅ 支援結果匯出 CSV
+- ✅ 內建統計儀表板：
+  - category 分佈
+  - priority 分佈
+- ✅ 內建篩選器，可依優先級快速查看 High / Medium / Low 工單
 
-🌟 功能簡介
+---
 
-✅ 上傳 CSV 工單資料（subject + description）
+## 🧱 技術架構
 
-✅ 使用 LLM 自動產生：
+- 語言：Python 3.11
+- 介面：Streamlit
+- AI 模型：OpenAI Chat Completions API
+- 設定與機密管理：
+  - `.env` 存放 `OPENAI_API_KEY`
+  - `config.py` 載入環境變數
 
-category：Network / Email / Hardware / Software / Access / Others
+---
 
-priority：High / Medium / Low
+## 📂 專案結構
 
-assigned_team：如 Network Team / Service Desk / System Admin 等
-
-tags：2–4 個關鍵字（以逗號分隔）
-
-✅ 支援結果匯出為新的 CSV
-
-✅ 內建統計視圖：
-
-各 category 的工單數量
-
-各 priority 分佈
-
-✅ 內建篩選器，可快速查看 High / Medium / Low 工單
-
-🧱 技術架構
-
-語言：Python 3.11
-
-UI：Streamlit
-
-LLM：OpenAI Chat Completions API
-
-設定與機密：
-
-.env 用於存放 OPENAI_API_KEY
-
-config.py 載入環境變數
-
-📂 專案結構
+```
 ticket_triage/
-├─ app.py # Streamlit 主介面（上傳 CSV、AI 分類、統計、篩選）
-├─ config.py # 載入 .env 中的 API Key
-├─ requirements.txt # 專案相依套件
-├─ .env # 環境變數（不應納入版控）
+├─ app.py                # Streamlit 主介面
+├─ config.py             # 載入 .env
+├─ requirements.txt      # 套件清單
+├─ .env                  # API Key（不應加入版控）
 ├─ services/
-│ ├─ **init**.py
-│ ├─ openai_client.py # 封裝 OpenAI API 呼叫
-│ └─ triage.py # 單筆 & 批次工單分類邏輯
+│  ├─ __init__.py
+│  ├─ openai_client.py   # OpenAI API 封裝
+│  └─ triage.py          # 單筆/批次工單分類邏輯
 └─ sample_data/
-└─ sample_tickets.csv # 測試用工單樣本
+   └─ sample_tickets.csv # 測試用工單樣本
+```
 
-🚀 安裝與執行方式
-1️⃣ 建立虛擬環境
+---
+
+## 🚀 安裝與執行方式
+
+### 1️⃣ 建立虛擬環境
+
+```
 python -m venv venv
-venv\Scripts\activate # Windows
-
-# 或（macOS / Linux）
-
+venv\Scripts\activate     # Windows
+# 或 macOS/Linux：
 source venv/bin/activate
+```
 
-2️⃣ 安裝相依套件
+### 2️⃣ 安裝套件
+
+```
 pip install -r requirements.txt
+```
 
-3️⃣ 建立 .env 並設定 OpenAI API Key
+### 3️⃣ 建立 `.env`，設定 API Key
 
-在 ticket_triage 根目錄建立 .env：
-
+```
 OPENAI_API_KEY=your_openai_api_key_here
+```
 
-⚠️ .env 不應加入 Git 或公開儲存庫。
+⚠️ `.env` 不應加入 GitHub。
 
-4️⃣ 準備工單資料 CSV
+### 4️⃣ 啟動系統
 
-CSV 文件需至少包含兩個欄位：
-
-subject：工單主旨
-
-description：工單描述
-
-範例（可複製為 sample_data/sample_tickets.csv）：
-
-ticket_id,subject,description
-1001,VPN Access Issue,User unable to connect to VPN from home network.
-1002,Email Not Syncing,Outlook stopped syncing new messages since yesterday.
-1003,Printer Jam,Office printer at 3/F keeps showing paper jam error.
-1004,Password Reset Request,User forgot password and needs reset.
-1005,Software Installation,Need installation for Adobe Acrobat Pro on company laptop.
-1006,Account Locked,Account locked after multiple failed login attempts.
-
-5️⃣ 啟動系統
+```
 streamlit run app.py
+```
 
-瀏覽器會開啟 http://localhost:8501：
+---
 
-上傳 CSV 檔案
+## 🧠 AI 分類邏輯說明
 
-按下「🚀 執行 AI 自動分類」
+分類邏輯位於 `services/triage.py`：
 
-查看新增的欄位：
+### ✔ triage_single_ticket(subject, description)
+- 呼叫 LLM
+- 要求回傳 JSON 格式：
+  - category / priority / assigned_team / tags
 
-category
+### ✔ triage_dataframe(df)
+- 逐筆呼叫 triage_single_ticket
+- 合併回 DataFrame
 
-priority
+可延伸為：
+- 替換模型
+- 增加欄位（例如 SLA、預估處理時間）
+- 與工單系統串接（ServiceNow, JIRA）
 
-assigned_team
+---
 
-tags
+## 📊 分析與篩選功能
 
-下載已分類的 CSV（可給主管或轉入工單系統）
+AI 分類完成後，畫面會顯示：
 
-🧠 AI 分類邏輯概述
+- category 統計表
+- priority 統計表
+- 優先級篩選器（All / High / Medium / Low）
 
-AI 分類邏輯實作於 services/triage.py：
+用途：
+- Service Desk 優先處理 High 級工單
+- 管理者查看工單分佈與趨勢
 
-✔ triage_single_ticket(subject, description)
+---
 
-呼叫 LLM
+## 📌 未來 Roadmap
 
-請模型輸出 JSON 格式結果，包括：
+- 多語言工單支援（英文/中文）
+- subject/description 欄位自訂
+- 串接正式工單平台（ServiceNow / JIRA / Freshservice）
+- 建立向量資料庫，提供推薦解決方案
+- 加入可視化儀表板（Bar/Pie/Trend）
 
-category
+---
 
-priority
+## 👤 作者簡介
 
-assigned_team
-
-tags
-
-✔ triage_dataframe(df)
-
-逐筆呼叫 triage_single_ticket
-
-將結果合併回原始 DataFrame
-
-此設計具彈性，方便未來：
-
-替換模型（例如使用 Azure OpenAI）
-
-加入更多欄位
-
-在企業內部自動化流程中串接
-
-📊 分析與篩選功能
-
-完成 AI 自動分類後，系統會展示：
-
-各 category 工單統計
-
-各 priority 工單分佈
-
-下拉選單快速篩選：
-
-All / High / Medium / Low
-
-表格會依選擇動態顯示
-
-這些功能有助於：
-
-Service Desk 快速掌握高優先級工單
-
-管理者了解不同類型問題的比例
-
-提升工單處理效率與透明度
-
-📌 未來可延伸方向（Roadmap）
-
-支援多語言工單（英文／中文自動辨識）
-
-增加欄位對應設定（subject/description 可自訂欄位）
-
-串接真實工單系統（ServiceNow、JIRA、Freshservice）
-
-加入向量資料庫，提供推薦解決方案
-
-更完整儀表板（Pie / Bar / Trend Charts）
-
-👤 作者簡介
-
-具 20+ 年企業 IT Support / Information Systems 經驗
-
-熟悉企業 IT 工單流程與常見問題分類
-
-實作多項 AI 專案（Helpdesk Chatbot、Ticket Auto-Triage 等）
-
-專注於將 LLM 技術落地於企業 IT、運維與自動化場景
+- 20+ 年企業 IT Support / Information Systems 經驗  
+- 熟悉工單分類、企業 IT 流程與使用者支援  
+- 實作多個 AI 專案（Helpdesk Chatbot、Ticket Auto-Triage）  
+- 專注將 LLM 技術落地於企業 IT 與自動化場景

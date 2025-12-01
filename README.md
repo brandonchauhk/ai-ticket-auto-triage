@@ -95,15 +95,18 @@ streamlit run app.py
 分類邏輯位於 `services/triage.py`：
 
 ### ✔ triage_single_ticket(subject, description)
+
 - 呼叫 LLM
 - 要求回傳 JSON 格式：
   - category / priority / assigned_team / tags
 
 ### ✔ triage_dataframe(df)
+
 - 逐筆呼叫 triage_single_ticket
 - 合併回 DataFrame
 
 可延伸為：
+
 - 替換模型
 - 增加欄位（例如 SLA、預估處理時間）
 - 與工單系統串接（ServiceNow, JIRA）
@@ -119,6 +122,7 @@ AI 分類完成後，畫面會顯示：
 - 優先級篩選器（All / High / Medium / Low）
 
 用途：
+
 - Service Desk 優先處理 High 級工單
 - 管理者查看工單分佈與趨勢
 
@@ -136,7 +140,13 @@ AI 分類完成後，畫面會顯示：
 
 ## 👤 作者簡介
 
-- 20+ 年企業 IT Support / Information Systems 經驗  
-- 熟悉工單分類、企業 IT 流程與使用者支援  
-- 實作多個 AI 專案（Helpdesk Chatbot、Ticket Auto-Triage）  
+- 20+ 年企業 IT Support / Information Systems 經驗
+- 熟悉工單分類、企業 IT 流程與使用者支援
+- 實作多個 AI 專案（Helpdesk Chatbot、Ticket Auto-Triage）
 - 專注將 LLM 技術落地於企業 IT 與自動化場景
+
+## 🖼️ 介面截圖
+
+![AI IT Helpdesk Chatbot Screenshot](./screenshot.png)
+
+---
